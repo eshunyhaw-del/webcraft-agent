@@ -1238,6 +1238,27 @@ const mic = useMicrophone();
 - **Microphone privacy:** request access only when the visitor presses the button (never on page load), show clearly when it is listening, give a visible way to stop that calls `mic.stop`, stop the stream when done or when the page is left, and handle a refused permission with a plain message and a typed alternative. Say in the privacy text what happens to the audio.
 - The listen button needs an accessible name and `aria-pressed`, and the glow is not the only sign of listening (add text such as "Listening…"). It handles reduced motion in that version; confirm it. For non-React stacks, do not install it.
 
+## 12.13 Voice assistant presence: voice-ring
+
+When the voice itself is the interface (a voice assistant or voice chatbot screen, not just an input field), use `VoiceRing` from the `voice-ring` package as the assistant's visible presence. Use `voice-glow` (Section 12.12) to decorate an input; use `voice-ring` when there is no input to wrap. Do not use both on the same control.
+
+```jsx
+import { VoiceRing, useMicrophone } from 'voice-ring';
+
+const mic = useMicrophone();
+
+<VoiceRing size={240} state="listening" stream={mic.stream} />
+<button onClick={mic.start}>Listen</button>
+
+// While the assistant answers, drive it from playback (0 to 1, read every frame):
+<VoiceRing size={240} state="speaking" level={() => player.level} />
+```
+
+- Install with `npm install voice-ring` (MIT, React and React DOM 18 or newer; checked at version 0.2.0). States: `idle`, `listening`, `speaking` (the assistant's playback), `processing`. It also accepts `level` (a function returning 0 to 1), `emotion` and `direction` from your own models, and a `type` (the light ring, or a `mono` grey-tube style per its documentation). Check the installed README for exact values.
+- Keep `state` truthful: `listening` only while the microphone is live, `processing` while waiting for the answer (or use `thinking-orbs`, Section 12.9, not both), `speaking` only during real playback, `idle` otherwise. Pass `emotion` or `direction` only from a real model, never invented.
+- One ring per screen, sized to the layout (about 240 px as the focal point, smaller in a corner). Choose `type` to fit the design tokens; `mono` suits restrained, monochrome designs.
+- The microphone privacy and accessibility rules in Section 12.12 apply in full, plus a text status that mirrors the state ("Listening…", "Thinking…", "Speaking…") for screen readers. It handles reduced motion in that version; confirm it. For non-React stacks, do not install it.
+
 ---
 
 # 13. BEGINNER MODE — WORKING WITH NON-TECHNICAL USERS
