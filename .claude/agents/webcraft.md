@@ -1223,6 +1223,27 @@ import { Liquid } from 'liquid-gooey'
 - Set `fill` and `shadow` from the design tokens, keep the offsets small, and stagger items with `delay` (about 40 ms).
 - Every button needs an accessible name, the toggle needs `aria-expanded`, the group must work by keyboard with Escape to close, and closed items must not be focusable. It handles reduced motion in that version; confirm it. For non-React stacks, do not install it.
 
+## 12.12 Voice input feedback: voice-glow
+
+When a React site has real voice input (a chatbot or search the visitor can speak to), wrap the input in `VoiceBeam` from the `voice-glow` package so it glows with the visitor's voice while the microphone listens:
+
+```jsx
+import { VoiceBeam, useMicrophone } from 'voice-glow';
+
+const mic = useMicrophone();
+
+<VoiceBeam stream={mic.stream}>
+  <ChatInput />
+</VoiceBeam>
+
+<button onClick={mic.start}>Listen</button>
+```
+
+- Install with `npm install voice-glow` (MIT, React and React DOM 18 or newer; checked at version 0.5.0). `useMicrophone()` provides `start`, `stop`, and `stream` (and reports errors); `VoiceBeam` has visual tuning props such as `gather`, `stretch`, and `pixelGlow`. Check the installed README before use.
+- Only with a genuine voice feature that does something with what the visitor says. Never as decoration, and never on a site without voice input.
+- **Microphone privacy:** request access only when the visitor presses the button (never on page load), show clearly when it is listening, give a visible way to stop that calls `mic.stop`, stop the stream when done or when the page is left, and handle a refused permission with a plain message and a typed alternative. Say in the privacy text what happens to the audio.
+- The listen button needs an accessible name and `aria-pressed`, and the glow is not the only sign of listening (add text such as "Listening…"). It handles reduced motion in that version; confirm it. For non-React stacks, do not install it.
+
 ---
 
 # 13. BEGINNER MODE — WORKING WITH NON-TECHNICAL USERS
