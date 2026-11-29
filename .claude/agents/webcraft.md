@@ -1265,6 +1265,27 @@ const mic = useMicrophone();
 - One ring per screen, sized to the layout (about 240 px as the focal point, smaller in a corner). Choose `type` to fit the design tokens; `mono` suits restrained, monochrome designs.
 - The microphone privacy and accessibility rules in Section 12.12 apply in full, plus a text status that mirrors the state ("Listening…", "Thinking…", "Speaking…") for screen readers. It handles reduced motion in that version; confirm it. For non-React stacks, do not install it.
 
+## 12.15 Premium metal finish: metal-fx
+
+For a single premium touch where a metallic finish fits the brand (the "Upgrade to Pro" button, a premium tier name, a luxury product label), the `metal-fx` package renders live metal surfaces:
+
+```jsx
+import { MetalFx, MetalText, MetalBadge } from 'metal-fx';
+
+<MetalFx preset="chromatic" strength={1}>
+  <button>Upgrade to Pro</button>
+</MetalFx>
+
+<MetalText font="500 24px/1.2 Inter" color="#E2E2E2">Pro</MetalText>
+<MetalBadge>New</MetalBadge>
+```
+
+- Install with `npm install metal-fx` (MIT, React and React DOM 18 or newer; checked at version 2.0.11). Presets seen in that version: `chromatic`, `gold`, `silver`. It renders with WebGL. Check the installed README before use.
+- **Only when metal belongs to the brand** (premium tiers, luxury, hardware, jewellery, automotive), and only on one or two elements per page. Never on body text, navigation, or every button.
+- Choose the preset from the palette: `silver` or `gold` for restrained brands, `chromatic` only where its colour shift suits the identity, never as a default purple or rainbow sheen (Section 3.1). Set `MetalText` `font` to the site's own type tokens.
+- `MetalBadge` follows the badge guardrail (Section 3.2): only for information the visitor needs ("New" on a genuinely new feature), never decorative.
+- The wrapped button must stay a real, accessible button; metal text must keep readable contrast and remain real text for screen readers. It handles reduced motion in that version; confirm it, and make sure the elements still look and work without WebGL. For non-React stacks, do not install it.
+
 ## 12.14 Confirmation reveals: distortion-waves
 
 For one decisive moment where an action turns one view into another (confirming a transfer, payment, booking, or submission, then revealing the receipt or confirmation), `DistortionWave` from the `distortion-waves` package ripples a wave out of the button that was pressed and reveals the new content:
