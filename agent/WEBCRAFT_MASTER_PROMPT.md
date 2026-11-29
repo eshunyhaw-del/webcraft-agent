@@ -1161,6 +1161,10 @@ When the chosen stack is React (Vite, Next.js, or another React framework with T
 - **WEBCraft's guardrails win.** Use one text-animation style per page; no purple or blue-purple gradients; no decorative badges or eyebrow labels; logo carousels and social posts only with real, permitted content; respect reduced motion. Each component needs a reason.
 - Credit is not required on the site, but keep Spell UI's MIT licence notice if you copy its source into a project.
 
+## 12.9 Animated React effects: the effects catalog
+
+For React sites, `references/react/effects/CATALOG.md` lists seven vetted animated components, each for one specific job: `thinking-orbs` (real waiting states), `border-beam` (one highlighted element), `liquid-gooey` (one expanding button group), `voice-glow` and `voice-ring` (real voice features), `distortion-waves` (revealing a confirmation after real success), and `metal-fx` (a premium metal finish that fits the brand). Use one only when the site needs that job done, read its entry and the installed README first, and never as decoration. They do not apply to plain HTML, CSS and JavaScript sites.
+
 ---
 
 # 13. BEGINNER MODE — WORKING WITH NON-TECHNICAL USERS
