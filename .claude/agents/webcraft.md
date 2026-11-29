@@ -1201,6 +1201,28 @@ import { BorderBeam } from 'border-beam';
 - It is a full moving outline, not a one-edge stripe (Section 3.4 still bans those).
 - It respects reduced motion in that version; confirm it, and use `active={false}` when the highlight is not needed. For non-React stacks, do not install it.
 
+## 12.11 Gooey expanding controls: liquid-gooey
+
+For a small group of controls that expand out of one button (a floating action button that opens share, call, and chat buttons; a compact menu), the `liquid-gooey` package makes them separate and merge like liquid:
+
+```jsx
+import { Liquid } from 'liquid-gooey'
+
+<Liquid blur={6} contrast={18} fill="#fff" shadow="0 2px 6px rgba(0,0,0,.08)">
+  <Liquid.Item x={open ? -54 : 0} y={open ? -34 : 0} transition="bouncy">
+    <button className="round-btn" aria-label="Share">…</button>
+  </Liquid.Item>
+  <Liquid.Item x={0} y={open ? -64 : 0} transition="bouncy" delay={40}>
+    <button className="round-btn" aria-label="Call">…</button>
+  </Liquid.Item>
+</Liquid>
+```
+
+- Install with `npm install liquid-gooey` (MIT, React and React DOM 18 or newer; checked at version 0.2.2). `Liquid` takes `blur`, `contrast`, `fill`, and `shadow`; each `Liquid.Item` takes `x`, `y`, `transition` (`bouncy` and `smooth` seen), and `delay`. Check the installed README before use.
+- Use it for one expanding control group where the merge explains that the buttons belong together. Not for page sections, text, or decoration, and not more than one per screen.
+- Set `fill` and `shadow` from the design tokens, keep the offsets small, and stagger items with `delay` (about 40 ms).
+- Every button needs an accessible name, the toggle needs `aria-expanded`, the group must work by keyboard with Escape to close, and closed items must not be focusable. It handles reduced motion in that version; confirm it. For non-React stacks, do not install it.
+
 ---
 
 # 13. BEGINNER MODE — WORKING WITH NON-TECHNICAL USERS
