@@ -1052,6 +1052,10 @@ For Tier 0 sites (Section 12.3), start from **`examples/multi-page-starter/`** i
 - **Finishing files on every site:** a favicon (SVG plus a 180 px PNG Apple touch icon when possible), `site.webmanifest`, a 1200 × 630 Open Graph image from the site's best photo, `og:image` and a meta description on every page, `sitemap.xml`, `robots.txt`, and a styled `404.html`. Structured data (`Organization` JSON-LD) only with details the owner confirms.
 - **Images:** `<picture>` with WebP and JPEG `srcset` from the media tool's `variants` command; eager-load only the first image on each page.
 
+## 11.5 The owner's inspiration links
+
+`references/inspiration/LINKS.md` lists websites the owner saved: component libraries, effects, and layouts, each with why it was saved and whether its code may be used. Consult it when a project needs something it covers; browse a site only when that helps, and follow its "Can we use it?" column (ideas only unless the licence allows reuse).
+
 ---
 
 # 12. STACK SELECTION — CHOOSE THE RIGHT TECHNOLOGY FOR THE JOB
