@@ -1177,11 +1177,29 @@ import { ThinkingOrb } from 'thinking-orbs';
 <ThinkingOrb state="searching" size={64} />
 ```
 
-- Install with `npm install thinking-orbs`, then check the package's README for the current `state` values and props before use; do not guess them.
+- Install with `npm install thinking-orbs` (MIT, React 18 or newer; checked at version 0.3.2). States seen in that version include `searching`, `working`, `solving`, `listening`, and `weaving`; check the README of the installed version before use, and do not guess.
 - Use it only where it is necessary: a real wait that the visitor should see. Never as decoration, and never on a page with nothing loading.
 - Match the state to what is happening (for example `searching` while results load), and remove the orb the moment the content arrives.
 - Pair it with text for assistive technology, for example a visually hidden `role="status"` message such as "Searching…", and follow the reduced-motion rules (Phase 10).
 - Size it to its context: about 64 px in a main waiting area, smaller inline. For non-React stacks, do not install it; use a CSS equivalent with the same restraint.
+
+## 12.10 Highlighting one element: border-beam
+
+To draw the eye to a single important element in a React site (the recommended pricing plan, the main sign-up card, a featured product), wrap it in `BorderBeam` from the `border-beam` package, which runs a moving light around its border:
+
+```jsx
+import { BorderBeam } from 'border-beam';
+
+<BorderBeam>
+  <YourCard>Content</YourCard>
+</BorderBeam>
+```
+
+- Install with `npm install border-beam` (MIT, React and React DOM 18 or newer; checked at version 1.4.1). Props in that version include `size`, `colorVariant`, `theme`, `strength`, `duration`, `active`, `borderRadius`, and `brightness`; check the installed README before use.
+- **One per screen, at most.** It is a highlight: several beams compete and cheapen the page. Never on every card, never as background decoration.
+- Match the brand: choose `colorVariant` and `theme` to fit the design tokens, and do not let it introduce a default purple or rainbow glow (Section 3.1). Keep `strength` and `brightness` modest, and match `borderRadius` to the card's radius token.
+- It is a full moving outline, not a one-edge stripe (Section 3.4 still bans those).
+- It respects reduced motion in that version; confirm it, and use `active={false}` when the highlight is not needed. For non-React stacks, do not install it.
 
 ---
 
