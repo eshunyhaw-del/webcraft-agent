@@ -1265,6 +1265,38 @@ const mic = useMicrophone();
 - One ring per screen, sized to the layout (about 240 px as the focal point, smaller in a corner). Choose `type` to fit the design tokens; `mono` suits restrained, monochrome designs.
 - The microphone privacy and accessibility rules in Section 12.12 apply in full, plus a text status that mirrors the state ("Listening…", "Thinking…", "Speaking…") for screen readers. It handles reduced motion in that version; confirm it. For non-React stacks, do not install it.
 
+## 12.14 Confirmation reveals: distortion-waves
+
+For one decisive moment where an action turns one view into another (confirming a transfer, payment, booking, or submission, then revealing the receipt or confirmation), `DistortionWave` from the `distortion-waves` package ripples a wave out of the button that was pressed and reveals the new content:
+
+```jsx
+import { useRef, useState } from "react";
+import { DistortionWave } from "distortion-waves";
+
+function Transfer() {
+  const [sent, setSent] = useState(false);
+  const button = useRef(null);
+  return (
+    <DistortionWave
+      revealed={sent}
+      source={button}
+      revealedContent={<Receipt />}
+      overlay={<button ref={button} onClick={() => setSent(true)}>Confirm</button>}
+      style={{ width: 620, borderRadius: 28, overflow: "hidden" }}
+    >
+      <Review />
+    </DistortionWave>
+  );
+}
+// Setting revealed back to false collapses the wave into the source.
+```
+
+- Install with `npm install distortion-waves` (MIT, React and React DOM 18 or newer; checked at version 0.1.0, an early release). Props in that version: `children` (the view before), `revealedContent` (the view after), `overlay`, `revealed`, `source` (element, ref, or box), `type`, `focus`, `palette`, `waveStyle`, `scale`, `cornerRadius`, `scrub`. It renders with WebGL. Check the installed README before use.
+- Only for a real state change that completes a task, once per flow. Never as decoration, on page load, or on ordinary links.
+- **Set `revealed` only after the action truly succeeds** (the payment, booking, or message was confirmed by the server); on failure, keep the original view and show the error. The animation must never claim something happened that did not (Section 5).
+- Choose `palette` and `waveStyle` to fit the design tokens (no default purple or rainbow), and match `cornerRadius` to the card's radius token.
+- Move keyboard focus to the revealed content's heading and announce it with a `role="status"` message. It handles reduced motion in that version; confirm it, and make sure the page still works if WebGL is unavailable (the revealed content must appear regardless). For non-React stacks, do not install it.
+
 ---
 
 # 13. BEGINNER MODE — WORKING WITH NON-TECHNICAL USERS
