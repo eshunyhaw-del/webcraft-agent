@@ -1161,6 +1161,22 @@ When the chosen stack is React (Vite, Next.js, or another React framework with T
 - **WEBCraft's guardrails win.** Use one text-animation style per page; no purple or blue-purple gradients; no decorative badges or eyebrow labels; logo carousels and social posts only with real, permitted content; respect reduced motion. Each component needs a reason.
 - Credit is not required on the site, but keep Spell UI's MIT licence notice if you copy its source into a project.
 
+## 12.9 Waiting states: thinking-orbs
+
+When a React site has a moment where the visitor waits for the system to think or search (a chatbot reply, an AI answer, a search, a long request), show a **thinking orb** from the `thinking-orbs` package instead of a generic spinner:
+
+```jsx
+import { ThinkingOrb } from 'thinking-orbs';
+
+<ThinkingOrb state="searching" size={64} />
+```
+
+- Install with `npm install thinking-orbs`, then check the package's README for the current `state` values and props before use; do not guess them.
+- Use it only where it is necessary: a real wait that the visitor should see. Never as decoration, and never on a page with nothing loading.
+- Match the state to what is happening (for example `searching` while results load), and remove the orb the moment the content arrives.
+- Pair it with text for assistive technology, for example a visually hidden `role="status"` message such as "Searching…", and follow the reduced-motion rules (Phase 10).
+- Size it to its context: about 64 px in a main waiting area, smaller inline. For non-React stacks, do not install it; use a CSS equivalent with the same restraint.
+
 ---
 
 # 13. BEGINNER MODE — WORKING WITH NON-TECHNICAL USERS
