@@ -84,3 +84,14 @@ test("media tool writes responsive sizes and WebP copies", (t) => {
     assert.ok(!existsSync(join(d, "photo-1600.jpg")), "no upscaling beyond the original width");
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
+
+test("Tailwind CSS is the default styling, and the starter is built with it", () => {
+  const mp = readFileSync(join(root, "agent", "WEBCRAFT_MASTER_PROMPT.md"), "utf8");
+  assert.match(mp, /\*\*Styling: Tailwind CSS by default, on every stack\*\*/);
+  assert.match(mp, /never ship the Tailwind Play CDN script to production/);
+  const input = readFileSync(join(starter, "src", "input.css"), "utf8");
+  assert.match(input, /@import "tailwindcss";/);
+  assert.match(input, /@theme \{[\s\S]*--color-ink/);
+  assert.match(readFileSync(join(starter, "package.json"), "utf8"), /"build:css"/);
+  assert.ok(existsSync(join(starter, "styles.css")), "compiled styles.css is present");
+});

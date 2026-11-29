@@ -1045,7 +1045,7 @@ For subjects with a natural sequence of places, scales, or stages, and strong re
 
 ## 11.4 Plain HTML, CSS and JavaScript sites: starter, motion, and finishing
 
-For Tier 0 sites (Section 12.3), start from **`examples/multi-page-starter/`** instead of writing structure from scratch. Copy it, replace every token, word, and image, and keep its structure.
+For Tier 0 sites (Section 12.3), start from **`examples/multi-page-starter/`** instead of writing structure from scratch. Copy it, replace every token, word, and image, and keep its structure. It is styled with Tailwind CSS v4: tokens in `src/input.css` (`@theme`), compiled with `npm install` then `npm run build:css` into `styles.css`; run the build again after every style change, before checking the site.
 
 - **Shared header and footer:** write them once in `_partials/`; each page keeps `<!-- include:header -->` regions. Run `node scripts/site/build.mjs <site> --url https://the-domain` after any change: it fills the partials into every page (with the active menu item), writes `sitemap.xml` and `robots.txt`, and lists missing finishing files.
 - **Motion is expected, not optional.** A static site should still feel alive. Use the motion kit (`motion.js`, `motion.css`): `data-animate` reveals, `data-stagger` for cards and galleries, `data-split` for one key headline, `data-count` for real figures, `data-parallax` for one or two full-width images, and the built-in page-to-page fades. Add a background or feature video where it carries meaning (Section 3.6), and hover feedback on cards and images. Follow the motion budget (Phase 10): choreograph, do not animate every element, and keep everything readable with reduced motion.
@@ -1086,7 +1086,7 @@ Score the brief on these axes before choosing:
 
 ### Tier 0: Static, plain HTML + CSS + JavaScript
 **Use for:** landing pages, brochure sites, portfolios, single-page scroll stories, event pages, campaign pages. These are 1 to 5 pages with no accounts and rare content changes. A multi-page static site is one folder per page (`index.html`, `about/index.html`, `contact/index.html`) sharing one stylesheet; keep the header and footer identical on every page.
-- Single file or a small folder. No build step. Easiest to host and understand.
+- A small folder of pages. The only build step is compiling the Tailwind CSS (Section 12.6). Easiest to host and understand.
 - Animation: CSS transitions and keyframes, Web Animations API, IntersectionObserver, native `animation-timeline` where supported. Add **GSAP + ScrollTrigger** for pinned or scrubbed sequences. Canvas or raw WebGL for a single custom effect.
 - This tier can handle very ambitious motion (scroll-scrubbed video, pinned scenes, shaders). Do not assume ambition requires a framework.
 
@@ -1146,8 +1146,10 @@ Choose a stack the owner can actually publish.
 
 ## 12.6 Stack hygiene (all tiers)
 
+- **Styling: Tailwind CSS by default, on every stack** (the project owner's standing rule). Use the current Tailwind version (v4 at the time of writing; check what the package manager installs). Put the design tokens in Tailwind's `@theme` block (`--color-*`, `--font-*`, and any other scales the project needs), so utilities come straight from the brand: `bg-page`, `text-ink`, `font-display`. Use utilities in the markup for layout and one-off styling, and keep repeated section patterns as small component classes in `@layer components`. Never use arbitrary values (`bg-[#3a7]`, `p-[13px]`) where a token should exist; add the token instead. For plain HTML, CSS and JavaScript sites, compile with the Tailwind CLI (`npm run build:css` in the starter) into one static `styles.css` that the pages link; never ship the Tailwind Play CDN script to production. If the user or an existing codebase uses plain CSS, another framework, or a different styling system, follow that instead (Section 6.0).
+
 - Use current, supported, stable versions. Do not pin to a version from memory. Check what the package manager installs.
-- TypeScript for anything beyond a trivial script. Semantic HTML and design tokens everywhere.
+- TypeScript for anything beyond a trivial script. Semantic HTML and design tokens everywhere, defined in Tailwind's `@theme`.
 - Keep dependencies minimal. Every library needs a reason.
 - Real forms need a real destination: a backend endpoint, a form service (Formspree, Netlify Forms, Web3Forms), or the commerce platform. Never fake form submission. If the destination is not connected, say so plainly and mark the integration step.
 - Secrets live in environment variables, never in front-end code or the repository. Provide `.env.example`.
