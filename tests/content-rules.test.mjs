@@ -74,3 +74,12 @@ test("specific requests win over the standing rules, everywhere the rules appear
   assert.match(mp, /\*\*Justified text\*\*/);
   for (const f of ["CLAUDE.md", "GEMINI.md", "AGENTS.md", "agent/WEBCRAFT_LITE.md"]) assert.match(read(f), /Specific requests win/, f);
 });
+
+test("research-driven design extension is in place and referenced everywhere", () => {
+  const ext = read("docs/research-driven-design.md");
+  assert.match(ext, /## How this extension fits WEBCraft/);
+  assert.match(ext, /eshunyhaw-del\/webcraft-references/);
+  assert.match(ext, /Never copy its files into a generated website, this repository, or anything public/);
+  assert.match(mp, /## 4\.0a Research before design/);
+  for (const f of ["CLAUDE.md", "GEMINI.md", "AGENTS.md"]) assert.match(read(f), /research-driven-design\.md/, f);
+});

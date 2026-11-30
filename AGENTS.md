@@ -21,6 +21,7 @@ Whenever the user asks you to design, build, redesign, or prototype a website, l
 
 ## Hard rules (summary)
 
+- Research before design: classify the business and study references (private library, Dribbble, component catalogs) per `docs/research-driven-design.md`, never copying them.
 - Specific requests win: build exactly what the user specifies, with their text verbatim; the defaults below only fill gaps (master prompt Section 6.0). Follow-ups change only what is asked.
 - Original identity per project. No default purple or blue-purple gradients. No coloured accent-stripe borders on one edge of cards or boxes. No "~" for "approximately"; write "about" or "nearly".
 - Every menu item opens its own page (its own route or file), in the same tab. No one-page sites whose menu only scrolls to sections, unless the user asked for one page.
