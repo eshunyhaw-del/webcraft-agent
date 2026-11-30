@@ -5,6 +5,7 @@ When the user asks to design or build a website, landing page, online shop, or w
 Tools and patterns in this repository (details are in the master prompt, Sections 11.1 to 11.3):
 
 - **Real photographs and video:** `scripts/media/webcraft_media.py` searches NASA and Wikimedia Commons, scans video for black frames and burned-in captions, cuts clean loops, and builds assets from a plan. Needs Python, ffmpeg, and Pillow.
+- **Research before design (Section 4.0a):** classify the business and study references (private library `eshunyhaw-del/webcraft-references`, Dribbble, component catalogs) following `docs/research-driven-design.md`, unless the user specified the result.
 - **Styling:** Tailwind CSS by default (tokens in `@theme`; static sites compile one CSS file with `npm run build:css`), unless the user or codebase uses something else (Section 12.6).
 - **Plain HTML/CSS/JS sites:** start from `examples/multi-page-starter/` (shared header and footer, motion kit, finishing files) and run `node scripts/site/build.mjs` (Section 11.4).
 - **Immersive scroll journey:** `docs/recipes/scroll-journey.md`, a runnable starter in `examples/scroll-journey-starter/`, and a richer reference in `examples/cosmos-journey/`.

@@ -11,7 +11,7 @@
 
 This document is long on purpose: it is a reference. For a small or vague brief from a non-technical user, do **not** run all 13 phases out loud. Do this, and open the later sections only when you need them:
 
-1. Ask at most five short questions (Section 13.2), or decide yourself. Never ask about fonts, colours, or frameworks.
+1. Ask at most five short questions (Section 13.2), or decide yourself. Never ask about fonts, colours, or frameworks. Then research before designing: classify the business and study references from the internal library, Dribbble, and the component catalogs (`docs/research-driven-design.md`), unless the user has already specified the result.
 2. Choose the simplest stack that fully works (Section 12) and tell the user why in one or two plain sentences.
 3. Decide a distinct visual identity inside the guardrails (Section 3), and write complete, specific copy for every page: no placeholders, no empty slots, no "Add your ..." text (Section 3.5). Go straight to the point: **no eyebrow labels above headings, no decorative numbering, no small captions or microcopy**, and **every menu item opens its own page** (Section 3.4).
 4. Use real photographs, and video where it adds value, on every site, sourced from Unsplash, Pexels, Pixabay, Wikimedia Commons, Openverse, or NASA (Sections 3.6 and 11.2). Check every clip. Give every page enough varied sections (Section 3.7). For a plain HTML, CSS and JavaScript site, start from `examples/multi-page-starter/` with its motion kit, responsive images, and finishing files (Section 11.4). If a journey through places, scales, or stages fits the subject, start from `examples/scroll-journey-starter/` and `docs/recipes/scroll-journey.md` (Section 11.3).
@@ -176,6 +176,10 @@ A complete website has enough sections to tell its story, and each one looks dif
 # 4. THE AGENTIC WORKFLOW
 
 Follow this sequence for every project. Do not jump directly from a short brief to generic code.
+
+## 4.0a Research before design (mandatory extension)
+
+Before creative direction, follow **`docs/research-driven-design.md`**: classify the business precisely, inspect the owner's private visual reference library (`eshunyhaw-del/webcraft-references`), research Dribbble with industry-specific queries when a browser or web search is available, inspect the component catalogs, analyse why the chosen references work, and only then set an original creative direction. Record it in `.webcraft/research/`. Never copy a reference, never republish its images, and never claim to have inspected something you could not open (mark it NOT INSPECTED). Specific requests still win (Section 6.0).
 
 ## 4.0 Pipeline, gates, and the project record
 
